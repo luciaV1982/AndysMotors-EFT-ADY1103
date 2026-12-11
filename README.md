@@ -4,7 +4,7 @@
 
 ## 1. Declaración de uso de inteligencia artificial
 
-Se utilizó ChatGPT como apoyo para interpretar la evaluación, planificar el trabajo, reutilizar componentes de evaluaciones anteriores, generar y revisar configuraciones Terraform, consultas PromQL, dashboards y scripts PowerShell, Bash y Python, diagnosticar errores, estimar costos y organizar la documentación y las evidencias. La estudiante ejecutó las pruebas en AWS Academy Learner Lab y contrastó los resultados con las interfaces y registros del laboratorio. La IA contribuyó tanto al código como a la documentación; la responsabilidad de revisar y presentar la solución corresponde a la estudiante.
+Se utilizó ChatGPT como apoyo para interpretar la evaluación, planificar el trabajo, reutilizar componentes de evaluaciones anteriores, generar y revisar configuraciones Terraform, consultas PromQL, dashboards y scripts PowerShell, Bash y Python, diagnosticar errores, estimar costos y organizar la documentación y las evidencias. La estudiante ejecutó las pruebas en AWS Academy Learner Lab y contrastó los resultados con las interfaces y registros del laboratorio. La responsabilidad de revisar y presentar la solución corresponde a la estudiante.
 
 
 
