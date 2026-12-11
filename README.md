@@ -6,25 +6,7 @@
 
 Se utilizó ChatGPT como apoyo para interpretar la evaluación, planificar el trabajo, reutilizar componentes de evaluaciones anteriores, generar y revisar configuraciones Terraform, consultas PromQL, dashboards y scripts PowerShell, Bash y Python, diagnosticar errores, estimar costos y organizar la documentación y las evidencias. La estudiante ejecutó las pruebas en AWS Academy Learner Lab y contrastó los resultados con las interfaces y registros del laboratorio. La IA contribuyó tanto al código como a la documentación; la responsabilidad de revisar y presentar la solución corresponde a la estudiante.
 
-Solicitudes representativas (paráfrasis, no transcripción completa):
 
-- Guiar paso a paso el examen final y determinar qué componentes anteriores se pueden reutilizar.
-- Priorizar Terraform y ejecución local; explicar la función de los componentes.
-- Identificar y solucionar errores de despliegue y consultas.
-- Organizar las evidencias conforme a la rúbrica.
-- Reducir la duración de la simulación sin eliminar escenarios.
-- Validar la recuperación mediante tráfico activo.
-- Consolidar errores, soluciones y decisiones en una bitácora.
-- Destruir y verificar los recursos para evitar costos innecesarios.
-
-Ejemplos textuales de solicitudes efectivamente utilizadas (selección):
-
-- «podemos hacerlo en menos tiempo? es mucho de prueba»
-- «guiame a hacer las evidencias de cloudwacth»
-- «y cuando empiezo a grabar y que debo grabar?»
-- «de donde saco estas dos evidencias»
-
-Se conservan las expresiones originales; no constituyen un registro exhaustivo de todos los prompts. Las restantes solicitudes enumeradas arriba son paráfrasis.
 
 ## 2. Resumen ejecutivo
 
