@@ -1,0 +1,80 @@
+# Documentacion tecnica EFT - M68
+# EFT ADY1103 - AndysMotors
+# Configuracion centralizada de observabilidad.
+
+# Parametros comunes aplicados a la recoleccion.
+global:
+  # Frecuencia de recoleccion de metricas.
+  scrape_interval: 15s
+
+  # Tiempo maximo de espera por cada target.
+  scrape_timeout: 10s
+
+  # Frecuencia de evaluacion de reglas.
+  evaluation_interval: 15s
+
+# Define los nueve origenes de telemetria del laboratorio.
+scrape_configs:
+
+  # Monitoreo del propio servidor Prometheus.
+  - job_name: prometheus
+    # Targets estaticos adecuados para la arquitectura de una EC2.
+    static_configs:
+      # Endpoint local consultado mediante la ruta /metrics por defecto.
+      - targets: ['127.0.0.1:9090']
+
+  # Infraestructura de la instancia EC2.
+  - job_name: node-exporter
+    # Targets estaticos adecuados para la arquitectura de una EC2.
+    static_configs:
+      # Endpoint local consultado mediante la ruta /metrics por defecto.
+      - targets: ['127.0.0.1:9100']
+
+  # Metricas tecnicas y comerciales del sitio web.
+  - job_name: web
+    # Targets estaticos adecuados para la arquitectura de una EC2.
+    static_configs:
+      # Endpoint local consultado mediante la ruta /metrics por defecto.
+      - targets: ['127.0.0.1:8081']
+
+  # Consultas e inventario de vehiculos.
+  - job_name: stock
+    # Targets estaticos adecuados para la arquitectura de una EC2.
+    static_configs:
+      # Endpoint local consultado mediante la ruta /metrics por defecto.
+      - targets: ['127.0.0.1:8082']
+
+  # Agendamientos solicitados y confirmados.
+  - job_name: agenda
+    # Targets estaticos adecuados para la arquitectura de una EC2.
+    static_configs:
+      # Endpoint local consultado mediante la ruta /metrics por defecto.
+      - targets: ['127.0.0.1:8083']
+
+  # Clientes y oportunidades comerciales.
+  - job_name: crm
+    # Targets estaticos adecuados para la arquitectura de una EC2.
+    static_configs:
+      # Endpoint local consultado mediante la ruta /metrics por defecto.
+      - targets: ['127.0.0.1:8084']
+
+  # Resultados y latencia de transacciones.
+  - job_name: pagos
+    # Targets estaticos adecuados para la arquitectura de una EC2.
+    static_configs:
+      # Endpoint local consultado mediante la ruta /metrics por defecto.
+      - targets: ['127.0.0.1:8085']
+
+  # Proveedor externo de autorizaciones.
+  - job_name: gateway
+    # Targets estaticos adecuados para la arquitectura de una EC2.
+    static_configs:
+      # Endpoint local consultado mediante la ruta /metrics por defecto.
+      - targets: ['127.0.0.1:8086']
+
+  # Balanceador y estado de los backends.
+  - job_name: haproxy
+    # Targets estaticos adecuados para la arquitectura de una EC2.
+    static_configs:
+      # Endpoint local consultado mediante la ruta /metrics por defecto.
+      - targets: ['127.0.0.1:8404']

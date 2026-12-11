@@ -1,0 +1,25 @@
+# Documentacion tecnica EFT - M68
+# Fuente de datos automatica para Grafana.
+# Version del esquema de provisioning.
+apiVersion: 1
+
+# Configura automaticamente las fuentes de datos.
+datasources:
+  # Nombre visible de la fuente de datos.
+  - name: Prometheus
+    # Identificador estable utilizado por los dashboards JSON.
+    uid: prometheus-eft
+    # Selecciona el conector de Prometheus.
+    type: prometheus
+    # Grafana ejecuta las consultas desde el servidor.
+    access: proxy
+    # Conexion local con Prometheus sin exposicion publica.
+    url: http://127.0.0.1:9090
+    # Establece Prometheus como fuente predeterminada.
+    isDefault: true
+    # Protege la configuracion administrada mediante provisioning.
+    editable: false
+    # Parametros adicionales de la fuente de datos.
+    jsonData:
+      # Alinea el intervalo minimo con la recoleccion de 15 segundos.
+      timeInterval: 15s

@@ -1,0 +1,92 @@
+# Documentacion tecnica EFT - M68
+# EFT ADY1103 - Stack de monitoreo AndysMotors.
+# Disenado para ejecutarse sobre Amazon Linux 2023.
+
+services:
+
+  # Recoleccion y almacenamiento de metricas.
+  prometheus:
+    # Version fija para garantizar reproducibilidad.
+    image: prom/prometheus:v3.5.0
+    # Identificador estable para validaciones operativas.
+    container_name: andys-eft-prometheus
+    # Reinicio automatico ante interrupciones del contenedor.
+    restart: unless-stopped
+    # Comparte la red del host Linux para acceder a servicios locales.
+    network_mode: host
+    command:
+      # Ruta del archivo central de configuracion.
+      - --config.file=/etc/prometheus/prometheus.yml
+      # Directorio de almacenamiento de series temporales.
+      - --storage.tsdb.path=/prometheus
+      # Limita la conservacion de metricas a siete dias.
+      - --storage.tsdb.retention.time=7d
+      # Controla el crecimiento del almacenamiento y los costos.
+      - --storage.tsdb.retention.size=2GB
+      # Restringe el acceso HTTP al entorno local.
+      - --web.listen-address=127.0.0.1:9090
+    volumes:
+      # Configuracion montada en modo solo lectura.
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      # Conserva las metricas al reiniciar el contenedor.
+      - prometheus_data:/prometheus
+
+  # Exportacion de metricas del servidor Linux.
+  node-exporter:
+    # Version fija para garantizar reproducibilidad.
+    image: prom/node-exporter:v1.9.1
+    # Identificador estable para validaciones operativas.
+    container_name: andys-eft-node-exporter
+    # Reinicio automatico ante interrupciones del contenedor.
+    restart: unless-stopped
+    # Comparte la red del host Linux para acceder a servicios locales.
+    network_mode: host
+    # Permite observar los procesos del sistema anfitrion.
+    pid: host
+    command:
+      # Permite recolectar metricas del sistema anfitrion.
+      - --path.rootfs=/host
+      # Restringe el acceso HTTP al entorno local.
+      - --web.listen-address=127.0.0.1:9100
+    volumes:
+      # Expone el sistema de archivos anfitrion en modo solo lectura.
+      - /:/host:ro,rslave
+
+  # Visualizacion de metricas y dashboards.
+  grafana:
+    # Version fija para garantizar reproducibilidad.
+    image: grafana/grafana:12.1.0
+    # Identificador estable para validaciones operativas.
+    container_name: andys-eft-grafana
+    # Reinicio automatico ante interrupciones del contenedor.
+    restart: unless-stopped
+    # Comparte la red del host Linux para acceder a servicios locales.
+    network_mode: host
+    environment:
+      # Usuario administrador de Grafana.
+      GF_SECURITY_ADMIN_USER: admin
+      # Contrasena obtenida de una variable de entorno.
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Definir password Grafana}
+      # Puerto HTTP local de Grafana.
+      GF_SERVER_HTTP_PORT: "3000"
+      # Evita exponer Grafana directamente a Internet.
+      GF_SERVER_HTTP_ADDR: "127.0.0.1"
+      # Deshabilita el registro libre de usuarios.
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      # Exige autenticacion para acceder a Grafana.
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    volumes:
+      # Conserva la configuracion interna de Grafana.
+      - grafana_data:/var/lib/grafana
+      # Carga automatica de fuentes de datos y proveedores.
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      # Dashboards gestionados como archivos JSON versionados.
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    # Establece el orden de inicio de los servicios.
+    depends_on:
+      - prometheus
+
+# Persistencia de metricas y configuraciones.
+volumes:
+  prometheus_data:
+  grafana_data:

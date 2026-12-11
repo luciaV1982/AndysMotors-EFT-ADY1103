@@ -1,0 +1,27 @@
+# Documentacion tecnica EFT - M68
+# Importacion automatica de dashboards EFT.
+# Version del esquema de provisioning.
+apiVersion: 1
+
+# Define el proveedor de dashboards automatizados.
+providers:
+  # Identificador del proveedor EFT.
+  - name: AndysMotors-EFT
+    # Organizacion predeterminada de Grafana.
+    orgId: 1
+    # Agrupa los tres dashboards del proyecto.
+    folder: AndysMotors EFT
+    # Carga las definiciones desde archivos JSON.
+    type: file
+    # Permite retirar dashboards eliminados del origen.
+    disableDeletion: false
+    # Permite la edicion visual del dashboard.
+    editable: true
+    # Comprueba cambios en los archivos cada 30 segundos.
+    updateIntervalSeconds: 30
+    # Impide guardar cambios desde la interfaz sobre dashboards provisionados.
+    allowUiUpdates: false
+    # Configuracion del proveedor de archivos.
+    options:
+      # Directorio que contiene las definiciones JSON.
+      path: /var/lib/grafana/dashboards

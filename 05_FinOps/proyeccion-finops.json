@@ -1,0 +1,44 @@
+{
+  "region": "us-east-1",
+  "fecha_tarifas": "2026-12-10",
+  "horas_mes": 730,
+  "logs_gb_mes": 10,
+  "retencion_dias": 7,
+  "consultas_gb_mes": 20,
+  "tipo_cambio_referencial": 950,
+  "costo_mensual_usd": 44.99,
+  "costo_anual_usd": 539.88,
+  "costo_mensual_clp": 42741,
+  "costo_anual_clp": 512887,
+  "perdida_historica_clp": 154843440,
+  "punto_equilibrio_porcentaje": 0.3312,
+  "tarifas": {
+    "ec2_hora": 0.0416,
+    "ebs_gb_mes": 0.08,
+    "ipv4_hora": 0.005,
+    "logs_ingesta_gb": 0.5,
+    "logs_almacenamiento_gb": 0.03,
+    "logs_insights_gb": 0.005,
+    "dashboard_mes": 3.0,
+    "metrica_mes": 0.3,
+    "alarma_mes": 0.1,
+    "sns_email": 2e-05,
+    "sns_solicitud": 5e-07
+  },
+  "fuentes": [
+    "https://www.doit.com/compute/compute/aws/us-east-1/t3.medium",
+    "https://aws.amazon.com/ebs/pricing/",
+    "https://aws.amazon.com/vpc/pricing/",
+    "https://aws.amazon.com/cloudwatch/pricing/",
+    "https://aws.amazon.com/sns/pricing/"
+  ],
+  "limitaciones": [
+    "Volumen de logs estimado, no medido.",
+    "Tipo de cambio referencial del caso.",
+    "Sin descuentos ni capa gratuita.",
+    "Sin impuestos ni soporte empresarial.",
+    "Sin respaldos ni transferencias adicionales.",
+    "Almacenamiento de logs aproximado sin compresion.",
+    "Arquitectura de laboratorio sin alta disponibilidad."
+  ]
+}

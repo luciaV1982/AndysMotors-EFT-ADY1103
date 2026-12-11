@@ -1,0 +1,471 @@
+{
+  "id": null,
+  "uid": "andys-eft-costos",
+  "title": "03 - AndysMotors | Costos y Perdidas",
+  "tags": [
+    "AndysMotors",
+    "EFT",
+    "ADY1103"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Perdida potencial Agenda",
+      "description": "Agendas no confirmadas multiplicadas por 279720 CLP.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-eft"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "clamp_min((sum(increase(agendamientos_solicitados_total[$__range]))) - ((sum(increase(agendamientos_confirmados_total[$__range]))) or (0 * (sum(increase(agendamientos_solicitados_total[$__range]))))), 0) * 279720",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-eft"
+          },
+          "legendFormat": "Agenda",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: CLP",
+          "decimals": 2,
+          "color": {
+            "mode": "thresholds"
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 1000000
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Perdida potencial CRM",
+      "description": "Oportunidades sin vincular multiplicadas por 186480 CLP.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-eft"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "clamp_min((sum(increase(oportunidades_creadas_total[$__range]))) - ((sum(increase(oportunidades_vinculadas_total[$__range]))) or (0 * (sum(increase(oportunidades_creadas_total[$__range]))))), 0) * 186480",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-eft"
+          },
+          "legendFormat": "CRM",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: CLP",
+          "decimals": 2,
+          "color": {
+            "mode": "thresholds"
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 1000000
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Perdida potencial Pagos",
+      "description": "Rechazos excedentes sobre el 4%, abandono del 22% y margen esperado.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-eft"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "clamp_min(((sum(increase(autorizaciones_total{resultado=\"rechazado\"}[$__range]))) or (0 * (sum(increase(autorizaciones_total[$__range]))))) - (sum(increase(autorizaciones_total[$__range]))) * 0.04, 0) * 0.22 * 1132200",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-eft"
+          },
+          "legendFormat": "Pagos",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: CLP",
+          "decimals": 2,
+          "color": {
+            "mode": "thresholds"
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 1000000
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Impacto economico potencial bruto",
+      "description": "Suma de impactos potenciales. No representa perdida efectiva ni elimina solapamientos entre procesos.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-eft"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 24,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(clamp_min((sum(increase(agendamientos_solicitados_total[$__range]))) - ((sum(increase(agendamientos_confirmados_total[$__range]))) or (0 * (sum(increase(agendamientos_solicitados_total[$__range]))))), 0) * 279720) + (clamp_min((sum(increase(oportunidades_creadas_total[$__range]))) - ((sum(increase(oportunidades_vinculadas_total[$__range]))) or (0 * (sum(increase(oportunidades_creadas_total[$__range]))))), 0) * 186480) + (clamp_min(((sum(increase(autorizaciones_total{resultado=\"rechazado\"}[$__range]))) or (0 * (sum(increase(autorizaciones_total[$__range]))))) - (sum(increase(autorizaciones_total[$__range]))) * 0.04, 0) * 0.22 * 1132200)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-eft"
+          },
+          "legendFormat": "Impacto total",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: CLP",
+          "decimals": 2,
+          "color": {
+            "mode": "thresholds"
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 1000000
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Perdidas estimadas por minuto",
+      "description": "Promedio de perdida potencial en CLP por minuto real, calculado sobre cinco minutos.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-eft"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 11,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "((clamp_min((sum(increase(agendamientos_solicitados_total[5m]))) - ((sum(increase(agendamientos_confirmados_total[5m]))) or (0 * (sum(increase(agendamientos_solicitados_total[5m]))))), 0) * 279720) + (clamp_min((sum(increase(oportunidades_creadas_total[5m]))) - ((sum(increase(oportunidades_vinculadas_total[5m]))) or (0 * (sum(increase(oportunidades_creadas_total[5m]))))), 0) * 186480) + (clamp_min(((sum(increase(autorizaciones_total{resultado=\"rechazado\"}[5m]))) or (0 * (sum(increase(autorizaciones_total[5m]))))) - (sum(increase(autorizaciones_total[5m]))) * 0.04, 0) * 0.22 * 1132200)) / 5",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-eft"
+          },
+          "legendFormat": "CLP/min",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: CLP",
+          "decimals": 2,
+          "color": {
+            "mode": "thresholds"
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 1000000
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "thresholdsStyle": {
+              "mode": "line"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "Distribucion del impacto economico",
+      "description": "Distribucion del impacto potencial bruto por plataforma.",
+      "type": "piechart",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-eft"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 12,
+        "h": 15
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "clamp_min((sum(increase(agendamientos_solicitados_total[$__range]))) - ((sum(increase(agendamientos_confirmados_total[$__range]))) or (0 * (sum(increase(agendamientos_solicitados_total[$__range]))))), 0) * 279720",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-eft"
+          },
+          "legendFormat": "Agenda",
+          "instant": true,
+          "range": false
+        },
+        {
+          "refId": "B",
+          "expr": "clamp_min((sum(increase(oportunidades_creadas_total[$__range]))) - ((sum(increase(oportunidades_vinculadas_total[$__range]))) or (0 * (sum(increase(oportunidades_creadas_total[$__range]))))), 0) * 186480",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-eft"
+          },
+          "legendFormat": "CRM",
+          "instant": true,
+          "range": false
+        },
+        {
+          "refId": "C",
+          "expr": "clamp_min(((sum(increase(autorizaciones_total{resultado=\"rechazado\"}[$__range]))) or (0 * (sum(increase(autorizaciones_total[$__range]))))) - (sum(increase(autorizaciones_total[$__range]))) * 0.04, 0) * 0.22 * 1132200",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-eft"
+          },
+          "legendFormat": "Pagos",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: CLP",
+          "decimals": 2,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "displayLabels": [
+          "percent"
+        ],
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "Costos de observabilidad - FinOps",
+      "type": "text",
+      "gridPos": {
+        "x": 12,
+        "y": 19,
+        "w": 12,
+        "h": 15
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "\n## Inversion en observabilidad\n\n| Indicador | Estimacion |\n|---|---:|\n| Costo mensual USD | 44.99 |\n| Costo anual USD | 539.88 |\n| Costo mensual CLP | $42.741 |\n| Costo anual CLP | $512.887 |\n| Perdida historica CLP | $154.843.440 |\n| Punto de equilibrio | 0.3312% |\n\n### Supuestos\n\n- Region: us-east-1.\n- Horas mensuales: 730.\n- Logs mensuales: 10 GB.\n- Retencion: 7 dias.\n- Tipo de cambio: 950 CLP/USD.\n\n**Beneficio esperado:** deteccion temprana de fallas\ny reduccion del impacto economico.\n\nEstimacion referencial sin capa gratuita.\nNo representa facturacion real ni ahorro garantizado.\n"
+      }
+    }
+  ]
+}

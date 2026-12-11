@@ -1,0 +1,76 @@
+﻿# Credenciales y secretos
+.aws/
+.aws-credentials
+.aws-credentials.*
+credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.tfplan
+crash.log
+
+# Dependencias
+node_modules/
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Archivos temporales
+*.tmp
+~$*
+
+# Material academico de referencia
+/01_Documentacion/
+/05_FinOps/referencias/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# EFT - Archivos locales y respaldos
+*.bak
+*.pptx
+*.ppsx
+*.tmp
+*.zip
+*.tfplan
+*.tfstate*
+*.tfvars
+!*.tfvars.example
+
+# Configuraciones reutilizadas de EP2
+docker-compose.ep2.yml
+prometheus.ep2.yml
+
+# Credenciales y secretos
+.env
+.env.*
+!.env.example
+.aws/
+.aws-credentials*
+credentials
+*.pem
+*.key
+*.pfx
+id_rsa
+id_ed25519
+
+# Archivos temporales de herramientas
+.terraform/
+__pycache__/
+*.pyc
+node_modules/
+~$*
+Thumbs.db
+

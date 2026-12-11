@@ -1,0 +1,12 @@
+﻿Recurso,Mensual_USD,Anual_USD
+EC2 t3.medium,30.368,364.416
+EBS GP3,2.4,28.8
+IPv4 publica,3.65,43.8
+CloudWatch Logs - Ingesta,5.0,60.0
+CloudWatch Logs - Almacenamiento,0.07,0.84
+CloudWatch Logs Insights,0.1,1.2
+CloudWatch Dashboard,3.0,36.0
+CloudWatch Metrica,0.3,3.6
+CloudWatch Alarma,0.1,1.2
+Amazon SNS,0.00205,0.0246
+TOTAL,44.99,539.88
